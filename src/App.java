@@ -28,5 +28,11 @@ public class App {
          * 
          */
         System.out.println("Hello, World!");
+        String s = "ADOBECODEBANC";
+        String t = "ABC";
+        Solution solution = new Solution();
+        String result = solution.minWindow(s, t);
+        System.out.println("The given String 's' is " + s + " and the given t is: " + t
+                + ". The minimum sliding window is: " + result);
     }
 }

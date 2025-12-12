@@ -71,7 +71,7 @@ public class Solution {
              * 
              * We also have to add entries in our answer array.
              */
-            while (left < right && required == create) {
+            while (left <= right && required == create) {
                 /**
                  * update c
                  */
@@ -80,7 +80,7 @@ public class Solution {
                  * Update the answer array if needed.
                  * Here, "right - left + 1" denotes the sliding window.
                  */
-                if (ans[0] == -1 && ans[0] >= right - left + 1) {
+                if (ans[0] == -1 || ans[0] >= right - left + 1) {
                     ans[0] = right - left + 1;
                     ans[1] = left;
                     ans[2] = right;
@@ -98,7 +98,7 @@ public class Solution {
                  * If that is the case, we will ahve to reduce the value of our create variable
                  * and
                  */
-                if (mapT.containsKey(c) && subStringMap.get(c).intValue < mapT.get(c).intValue()) {
+                if (mapT.containsKey(c) && subStringMap.get(c).intValue() < mapT.get(c).intValue()) {
                     create--;
                 }
                 // Move left pointer forward
@@ -118,7 +118,7 @@ public class Solution {
              */
             return "";
         }
-        return s.substring(ans[left], ans[right] + 1);
+        return s.substring(ans[1], ans[2] + 1);
 
     }
 }
